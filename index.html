@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#0b0f19">
+    <meta name="description" content="Custom Roblox environment design by Reaper. Explore architectural builds, terrain, hubs, and lighting composition.">
+    <title>Reaper | Roblox Environment Design</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="wordmark" href="#home" aria-label="Reaper home">R<span>.</span></a>
+      <span class="header-caption"><span class="header-username" id="header-username">Reaper</span><span> · ROBLOX ENVIRONMENT DESIGN</span></span>
+      <a class="header-link" href="#contact">START A PROJECT <span aria-hidden="true">↗</span></a>
+    </header>
+
+    <main id="home">
+      <section class="hero" aria-labelledby="hero-title">
+        <img class="hero-image" id="hero-image" alt="A look inside one of Reaper's Roblox builds" hidden>
+        <div class="hero-grain" aria-hidden="true"></div>
+        <div class="hero-particles" aria-hidden="true"></div>
+        <div class="hero-content">
+          <p class="eyebrow"><span class="status-dot"></span> BOOKING SELECT PROJECTS</p>
+          <h1 id="hero-title">WORLD<br>BUILDER<span class="hero-period">.</span></h1>
+          <div class="hero-bottom">
+            <p class="hero-description">Custom Roblox environments shaped by clear player flow, cohesive architecture, and considered atmosphere.</p>
+            <a class="circle-link" href="#work" aria-label="View selected environments"><span aria-hidden="true">↓</span></a>
+          </div>
+        </div>
+        <span class="hero-index" aria-hidden="true">01 / THE PORTFOLIO</span>
+      </section>
+
+      <section class="work-section" id="work" aria-labelledby="work-title">
+        <div class="section-topline">
+          <span class="eyebrow">SELECTED ENVIRONMENTS</span>
+          <span class="work-count" id="work-count">PROJECT ARCHIVE</span>
+        </div>
+        <div class="work-heading-row">
+          <h2 id="work-title">Worlds built with <span>purpose.</span></h2>
+          <div class="filters" role="group" aria-label="Filter projects">
+            <button class="filter-button is-active" type="button" data-filter="all" aria-pressed="true">All work</button>
+            <button class="filter-button" type="button" data-filter="image" aria-pressed="false">Environments</button>
+            <button class="filter-button" type="button" data-filter="video" aria-pressed="false">Process videos</button>
+          </div>
+        </div>
+        <div class="project-grid" id="project-grid" aria-live="polite"></div>
+        <p class="empty-state" id="empty-state" hidden>No environment projects are currently featured.</p>
+      </section>
+
+      <section class="work-section gui-section" id="gui" aria-labelledby="gui-title" hidden>
+        <div class="section-topline">
+          <span class="eyebrow">PORTFOLIO ARCHIVE</span>
+          <span class="work-count" id="gui-count">INTERFACE PROJECTS</span>
+        </div>
+        <div class="work-heading-row">
+          <h2 id="gui-title">Interface <span>work.</span></h2>
+        </div>
+        <div class="project-grid" id="gui-grid" aria-live="polite"></div>
+        <p class="empty-state" id="gui-empty-state">No interface projects are currently featured.</p>
+      </section>
+
+      <section class="services-section" id="services" aria-labelledby="services-title">
+        <div class="section-topline">
+          <span class="eyebrow">BUILD SERVICES & PRICING</span>
+          <span class="work-count">ROBLOX ENVIRONMENT BUILDS</span>
+        </div>
+        <div class="services-heading">
+          <h2 id="services-title">Services &amp; Build <span>Pricing</span></h2>
+          <p>Every build is scoped to its layout, zone count, and required level of detail.</p>
+        </div>
+
+        <div class="services-scope">
+          <div>
+            <h3>Core services</h3>
+            <ul class="scope-list">
+              <li>Environment art</li>
+              <li>Level design &amp; layout</li>
+              <li>Structural architecture</li>
+              <li>Native Roblox Smooth Terrain shaping &amp; painting</li>
+              <li>Lighting composition (Future / ShadowMap)</li>
+            </ul>
+          </div>
+          <div class="scope-exclusions">
+            <h3>Outside the build scope</h3>
+            <p><strong>Scripting, code, UI design, and animation are not included.</strong> Your programming team is responsible for interaction scripts, prompts, and all functional game mechanics.</p>
+          </div>
+        </div>
+
+        <div class="pricing-grid">
+          <article class="pricing-tier">
+            <span class="tier-label">TIER 01</span>
+            <h3>Small-Scale &amp; Standalone Structures</h3>
+            <p class="tier-price">5,000+ <span>Robux</span></p>
+            <p class="tier-focus">Focused architectural builds, modular spawn hubs, and compact arenas.</p>
+            <p class="tier-detail"><strong>Typical scope</strong> Custom storefronts, garages, 1v1 arenas, or single-level transition zones.</p>
+            <p class="tier-detail"><strong>Includes</strong> Optimized geometry, foundational terrain framing, custom Studio lighting (Future / ShadowMap), and avatar-scale alignment.</p>
+          </article>
+
+          <article class="pricing-tier">
+            <span class="tier-label">TIER 02</span>
+            <h3>Mid-Size Maps &amp; Hub Environments</h3>
+            <p class="tier-price">8,000–15,000 <span>Robux</span></p>
+            <p class="tier-focus">Complete central hubs, simulator lobbies, and objective-based environments.</p>
+            <p class="tier-detail"><strong>Typical scope</strong> Simulator lobbies, integrated shop and egg wings, collection areas, or objective-based maps.</p>
+            <p class="tier-detail"><strong>Includes</strong> Player-flow planning, spatial zoning, Smooth Terrain shaping and biome painting, ambient lighting, and performance-conscious part counts.</p>
+          </article>
+
+          <article class="pricing-tier">
+            <span class="tier-label">TIER 03</span>
+            <h3>Large Worlds &amp; Multi-Zone Builds</h3>
+            <p class="tier-price">20,000+ <span>Robux</span></p>
+            <p class="tier-focus">Open-world layouts, detailed roleplay environments, and multi-stage game worlds.</p>
+            <p class="tier-detail"><strong>Typical scope</strong> Open worlds, multi-lane Tower Defense maps, roleplay districts, or interconnected multi-zone games.</p>
+            <p class="tier-detail"><strong>Includes</strong> Multi-elevation terrain sculpting, coordinated zone lighting, macro-level design, and complete environmental composition.</p>
+          </article>
+        </div>
+
+        <div class="pricing-terms">
+          <div class="asset-policy">
+            <h3>Asset &amp; Prop Policy</h3>
+            <p><strong>Client-supplied assets:</strong> Provide all project-specific 3D models, custom mesh packs, and unique decorative assets, including thematic props, pets, branded items, and specialized furniture, before production begins.</p>
+            <p>Build services cover structural architecture, level layout, terrain shaping, and lighting composition. Custom 3D prop modeling beyond standard architectural geometry must be supplied by your team or quoted separately.</p>
+          </div>
+          <p><strong>Project policy:</strong> Final tier placement is determined by the developer after reviewing the layout, project scale, zone count, and required level of detail. Each unique layout is scoped and priced as a separate build.</p>
+        </div>
+      </section>
+
+      <section class="about-section" aria-labelledby="about-title">
+        <span class="eyebrow">ABOUT THE BUILDER</span>
+        <div class="about-copy">
+          <h2 id="about-title">Designed with purpose.<br><span>Built for players.</span></h2>
+          <p>I design and build Roblox environments from initial layout through final lighting. My work prioritizes clear player flow, cohesive architecture, and considered atmosphere, with each space tailored to the experience it supports.</p>
+        </div>
+        <div class="about-stamp" aria-hidden="true"><span>ROBLOX</span><span>STUDIO</span><span>✳</span></div>
+      </section>
+
+      <section class="payment-notice" aria-labelledby="payment-title">
+        <span class="eyebrow">PAYMENT OPTIONS</span>
+        <p id="payment-title"><strong>Payment is accepted in Robux through a one-time group payout. Depending on the project, terms may be 50% upfront and 50% upon completion. Revenue-share agreements are not accepted.</strong></p>
+      </section>
+
+      <section class="contact-section" id="contact" aria-labelledby="contact-title">
+        <div>
+          <span class="eyebrow">PROJECT INQUIRIES</span>
+          <h2 id="contact-title">Have a world<br>in <span>mind?</span></h2>
+        </div>
+        <div class="contact-action" id="contact-action"></div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <a class="wordmark footer-mark" href="#home" aria-label="Back to top">R<span>.</span></a>
+      <span> ENVIRONMENT DESIGN · ROBLOX STUDIO</span>
+      <a href="#home">BACK TO TOP ↑</a>
+    </footer>
+
+    <dialog class="media-dialog" id="media-dialog" aria-label="Project preview">
+      <button class="dialog-close" id="dialog-close" type="button" aria-label="Close preview"><span aria-hidden="true">×</span></button>
+      <div class="dialog-content" id="dialog-content"></div>
+      <p class="dialog-caption" id="dialog-caption"></p>
+    </dialog>
+  </body>
+</html>

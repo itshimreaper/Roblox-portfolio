@@ -1,0 +1,39 @@
+{
+  "name": "itsHimReaper",
+  "description": "Custom Roblox environment design by Reaper, specializing in architectural builds, terrain, hubs, and lighting composition.",
+  "bio": "I design and build Roblox environments from initial layout through final lighting. My work prioritizes clear player flow, cohesive architecture, and considered atmosphere, with each space tailored to the experience it supports.",
+  "email": "",
+  "socials": [
+    {
+      "label": "Discord",
+      "url": "https://discord.com/channels/@me/1270821107825639444",
+      "icon": "discord"
+    }
+  ],
+  "projectDetails": {
+    "Images/FNaF build.png": {
+      "title": "FNaF Roleplay Environment",
+      "description": "A themed environment created for a Five Nights at Freddy’s roleplay experience."
+    },
+    "Images/Elevator.png": {
+      "title": "Elevator",
+      "description": "An elevator environment designed for an in-game transition."
+    },
+    "Images/Lowpolytrack.png": {
+      "title": "Low-Poly Stud Track",
+      "description": "A stylized stud-themed racing environment developed for a Roblox game."
+    },
+    "Images/RoPoint Lab.png": {
+      "title": "RoPoint Lab",
+      "description": "A central lobby environment developed for RoPoint."
+    },
+    "Images/FFR main.png": {
+      "title": "Freddy Fazbear’s Roleplay | Main Environment",
+      "description": "The main environment for Freddy Fazbear’s Roleplay (FFR)."
+    },
+    "Videos/Castle.mp4": {
+      "title": "Metal Castle",
+      "description": "A metal castle environment developed over a two-week production period."
+    }
+  }
+}

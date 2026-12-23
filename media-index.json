@@ -1,0 +1,47 @@
+{
+  "projects": [
+    {
+      "path": "Images/Elevator.png",
+      "type": "image",
+      "title": "Elevator",
+      "description": "An elevator environment designed for an in-game transition."
+    },
+    {
+      "path": "Images/FFR main.png",
+      "type": "image",
+      "title": "Freddy Fazbear’s Roleplay | Main Environment",
+      "description": "The main environment for Freddy Fazbear’s Roleplay (FFR)."
+    },
+    {
+      "path": "Images/FNaF build.png",
+      "type": "image",
+      "title": "FNaF Roleplay Environment",
+      "description": "A themed environment created for a Five Nights at Freddy’s roleplay experience."
+    },
+    {
+      "path": "Images/Lowpolytrack.png",
+      "type": "image",
+      "title": "Low-Poly Stud Track",
+      "description": "A stylized stud-themed racing environment developed for a Roblox game."
+    },
+    {
+      "path": "Images/RoPoint Lab.png",
+      "type": "image",
+      "title": "RoPoint Lab",
+      "description": "A central lobby environment developed for RoPoint."
+    },
+    {
+      "path": "Videos/Castle.mp4",
+      "type": "video",
+      "title": "Metal Castle",
+      "description": "A metal castle environment developed over a two-week production period."
+    },
+    {
+      "path": "Videos/Simulator.mp4",
+      "type": "video",
+      "title": "Simulator",
+      "description": ""
+    }
+  ],
+  "gui": []
+}
