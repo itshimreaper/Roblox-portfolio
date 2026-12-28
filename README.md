@@ -30,7 +30,15 @@ Edit `site-config.json` to change the name, bio, description, contact email, or 
 ]
 ```
 
-To preview locally, run `node scripts/generate-media.mjs`, then start a static server from the repository root, for example `python3 -m http.server 8000`, and open `http://localhost:8000`.
+To preview locally, run `npm run preview`. This regenerates the media index and serves the site on port `8000`. In a VS Code dev container or Codespace, that port is forwarded and opens in a browser automatically; elsewhere, visit `http://localhost:8000`.
+
+## Change your public status
+
+Open the published site with `?manage` at the end of its URL to open owner settings. Create a fine-grained personal access token for this repository with **Actions: Read and write** permission. Enter the token in the owner settings; it is checked against the GitHub account `itshimreaper`, kept only in memory, and cleared when the dialog closes. After verification, choose **Available**, **In Job**, or **Limited** and save. GitHub Actions updates the status and republishes the site; refresh after the deployment completes to see the updated badge. The status controls remain hidden unless the owner is verified; visitors only see the public status.
+
+## Run tests
+
+Run `npm test` to test recursive media discovery, supported file filtering, metadata overrides, generated titles, and project ordering.
 
 ## Publish with GitHub Pages
 

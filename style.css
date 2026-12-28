@@ -208,9 +208,34 @@ a:focus-visible {
 .status-dot {
   width: 7px;
   height: 7px;
+  flex: 0 0 7px;
   border-radius: 50%;
   background: var(--cyan);
   box-shadow: 0 0 12px rgba(56, 189, 248, .6);
+}
+
+.availability-badge {
+  --availability-color: #fbbf24;
+  border-color: color-mix(in srgb, var(--availability-color) 45%, transparent);
+  color: var(--availability-color);
+  text-transform: uppercase;
+}
+
+.availability-badge .status-dot {
+  background: var(--availability-color);
+  box-shadow: 0 0 12px color-mix(in srgb, var(--availability-color) 60%, transparent);
+}
+
+:root[data-availability="available"] .availability-badge {
+  --availability-color: #4ade80;
+}
+
+:root[data-availability="in-job"] .availability-badge {
+  --availability-color: #fb7185;
+}
+
+:root[data-availability="limited"] .availability-badge {
+  --availability-color: #fbbf24;
 }
 
 .hero h1 {
@@ -893,6 +918,126 @@ a:focus-visible {
   backdrop-filter: blur(5px);
 }
 
+.owner-dialog {
+  position: fixed;
+  width: min(460px, calc(100vw - 32px));
+  max-width: none;
+  padding: 32px;
+  border: 1px solid rgba(56, 189, 248, .34);
+  border-radius: var(--corner);
+  background: #111827;
+  color: var(--paper);
+  box-shadow: 0 24px 80px rgba(0, 0, 0, .5);
+}
+
+.owner-dialog::backdrop {
+  background: rgba(4, 8, 17, .87);
+  backdrop-filter: blur(5px);
+}
+
+.owner-dialog h2 {
+  margin: 0;
+  font-family: var(--display);
+  font-size: 40px;
+}
+
+.owner-description {
+  margin: 10px 0 24px;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.owner-dialog form {
+  display: grid;
+  gap: 14px;
+}
+
+.owner-label,
+.status-choices legend {
+  color: var(--paper);
+  font-family: var(--mono);
+  font-size: 14px;
+  letter-spacing: .5px;
+}
+
+.owner-input {
+  width: 100%;
+  min-height: 46px;
+  padding: 0 12px;
+  border: 1px solid var(--edge-light);
+  border-radius: var(--corner-small);
+  background: var(--deep);
+  color: var(--paper);
+  font: inherit;
+}
+
+.owner-submit {
+  min-height: 46px;
+  padding: 0 16px;
+  border: 1px solid rgba(56, 189, 248, .7);
+  border-radius: var(--corner-small);
+  background: var(--cyan);
+  color: #08202b;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.owner-submit:disabled {
+  cursor: wait;
+  opacity: .65;
+}
+
+.status-choices {
+  display: grid;
+  gap: 9px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.status-choices legend {
+  margin-bottom: 12px;
+}
+
+.status-choices label {
+  position: relative;
+  cursor: pointer;
+}
+
+.status-choices input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.status-choices label span {
+  display: block;
+  padding: 11px 13px;
+  border: 1px solid var(--edge-dark);
+  border-radius: var(--corner-small);
+  color: rgba(248, 250, 252, .78);
+}
+
+.status-choices input:checked + span {
+  border-color: var(--cyan);
+  background: rgba(56, 189, 248, .1);
+  color: var(--paper);
+}
+
+.status-choices input:focus-visible + span {
+  outline: 2px solid var(--cyan);
+  outline-offset: 3px;
+}
+
+.owner-feedback {
+  min-height: 1.5em;
+  margin: 16px 0 0;
+  color: #7dd3fc;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
 .dialog-close {
   position: absolute;
   z-index: 1;
@@ -1123,6 +1268,11 @@ a:focus-visible {
   .site-footer {
     min-height: 72px;
     padding: 12px 6%;
+  }
+
+  .owner-dialog .dialog-close {
+    top: 16px;
+    right: 16px;
   }
 
   .site-footer > span {

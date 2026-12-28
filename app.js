@@ -10,6 +10,15 @@ const mediaDialog = document.querySelector('#media-dialog');
 const dialogContent = document.querySelector('#dialog-content');
 const dialogCaption = document.querySelector('#dialog-caption');
 const contactAction = document.querySelector('#contact-action');
+const availabilityStatus = document.querySelector('#availability-status');
+const ownerDialog = document.querySelector('#owner-dialog');
+const ownerAuthForm = document.querySelector('#owner-auth-form');
+const ownerStatusForm = document.querySelector('#owner-status-form');
+const ownerFeedback = document.querySelector('#owner-feedback');
+const ownerStatuses = ['Available', 'In Job', 'Limited'];
+const ownerLogin = 'itshimreaper';
+const githubRepository = 'itshimreaper/Roblox-portfolio';
+let ownerToken = '';
 
 function makeProjectCard(project, index) {
   const article = document.createElement('article');
@@ -158,10 +167,13 @@ async function loadPortfolio() {
   const projects = mediaIndex.projects || [];
   const gui = mediaIndex.gui || [];
   const images = projects.filter(project => project.type === 'image');
+  const status = ownerStatuses.includes(config.status) ? config.status : 'Limited';
   guiSection.hidden = gui.length === 0;
 
   document.querySelector('#header-username').textContent = config.name;
   document.querySelector('.about-copy > p').textContent = config.bio;
+  availabilityStatus.textContent = status;
+  document.documentElement.dataset.availability = status.toLowerCase().replace(' ', '-');
 
   if (images.length) {
     heroImage.src = images[0].path;
@@ -184,6 +196,96 @@ async function loadPortfolio() {
     .filter(Boolean);
   contactAction.replaceChildren(...[emailLink, ...socials].filter(Boolean));
 }
+
+ownerAuthForm.addEventListener('submit', async event => {
+  event.preventDefault();
+  const tokenInput = ownerAuthForm.elements.token;
+  ownerFeedback.textContent = 'Checking GitHub account…';
+  ownerAuthForm.querySelector('button').disabled = true;
+
+  try {
+    const token = tokenInput.value.trim();
+    const response = await fetch('https://api.github.com/user', {
+      headers: {
+        Accept: 'application/vnd.github+json',
+        Authorization: `Bearer ${token}`,
+        'X-GitHub-Api-Version': '2022-11-28'
+      }
+    });
+
+    if (!response.ok) {
+      throw new Error(response.status === 401
+        ? 'GitHub rejected that token. Check it and try again.'
+        : 'GitHub could not verify the account. Check the token permissions and try again.');
+    }
+
+    const user = await response.json();
+    if (user.login.toLowerCase() !== ownerLogin) {
+      throw new Error('This GitHub account does not own the portfolio.');
+    }
+
+    ownerToken = token;
+    ownerAuthForm.reset();
+    ownerAuthForm.hidden = true;
+    ownerStatusForm.hidden = false;
+    const currentStatus = [...ownerStatusForm.querySelectorAll('input[name="status"]')]
+      .find(option => option.value === availabilityStatus.textContent);
+    if (currentStatus) currentStatus.checked = true;
+    ownerFeedback.textContent = `Verified as @${user.login}.`;
+  } catch (error) {
+    ownerFeedback.textContent = error.message || 'Could not reach GitHub. Check your connection and try again.';
+  } finally {
+    ownerAuthForm.querySelector('button').disabled = false;
+  }
+});
+
+ownerStatusForm.addEventListener('submit', async event => {
+  event.preventDefault();
+  const status = new FormData(ownerStatusForm).get('status');
+  if (!ownerStatuses.includes(status)) {
+    ownerFeedback.textContent = 'Choose a public status first.';
+    return;
+  }
+
+  const saveButton = ownerStatusForm.querySelector('button');
+  saveButton.disabled = true;
+  ownerFeedback.textContent = 'Sending status update to GitHub…';
+
+  try {
+    const response = await fetch(`https://api.github.com/repos/${githubRepository}/actions/workflows/pages.yml/dispatches`, {
+      method: 'POST',
+      headers: {
+        Accept: 'application/vnd.github+json',
+        Authorization: `Bearer ${ownerToken}`,
+        'X-GitHub-Api-Version': '2022-11-28',
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({ ref: 'main', inputs: { status } })
+    });
+
+    if (!response.ok) {
+      throw new Error(response.status === 403
+        ? 'GitHub denied the request. Make sure the token has Actions: read and write access to this repository.'
+        : 'GitHub could not start the status update. Check the token and try again.');
+    }
+
+    ownerFeedback.textContent = 'Update started. Your public status will change after the site deploys.';
+  } catch (error) {
+    ownerFeedback.textContent = error.message || 'Could not reach GitHub. Check your connection and try again.';
+  } finally {
+    saveButton.disabled = false;
+  }
+});
+
+ownerDialog.addEventListener('close', () => {
+  ownerToken = '';
+  ownerAuthForm.reset();
+  ownerAuthForm.hidden = false;
+  ownerStatusForm.hidden = true;
+  ownerFeedback.textContent = '';
+});
+
+document.querySelector('#owner-close').addEventListener('click', () => ownerDialog.close());
 
 document.querySelectorAll('.filter-button').forEach(button => {
   button.addEventListener('click', () => {
@@ -214,6 +316,10 @@ mediaDialog.addEventListener('close', () => {
   const video = dialogContent.querySelector('video');
   if (video) video.pause();
 });
+
+if (new URLSearchParams(window.location.search).has('manage')) {
+  ownerDialog.showModal();
+}
 
 loadPortfolio().catch(error => {
   workCount.textContent = 'PROJECTS UNAVAILABLE';

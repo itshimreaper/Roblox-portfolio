@@ -25,7 +25,7 @@
         <div class="hero-grain" aria-hidden="true"></div>
         <div class="hero-particles" aria-hidden="true"></div>
         <div class="hero-content">
-          <p class="eyebrow"><span class="status-dot"></span> BOOKING SELECT PROJECTS</p>
+          <p class="eyebrow availability-badge"><span class="status-dot" aria-hidden="true"></span><span id="availability-status">Limited</span></p>
           <h1 id="hero-title">WORLD<br>BUILDER<span class="hero-period">.</span></h1>
           <div class="hero-bottom">
             <p class="hero-description">Custom Roblox environments shaped by clear player flow, cohesive architecture, and considered atmosphere.</p>
@@ -163,6 +163,27 @@
       <button class="dialog-close" id="dialog-close" type="button" aria-label="Close preview"><span aria-hidden="true">×</span></button>
       <div class="dialog-content" id="dialog-content"></div>
       <p class="dialog-caption" id="dialog-caption"></p>
+    </dialog>
+
+    <dialog class="owner-dialog" id="owner-dialog" aria-labelledby="owner-title">
+      <button class="dialog-close" id="owner-close" type="button" aria-label="Close owner settings"><span aria-hidden="true">×</span></button>
+      <h2 id="owner-title">Owner settings</h2>
+      <p class="owner-description">Sign in with the GitHub account that owns this portfolio to change its public status.</p>
+      <form id="owner-auth-form">
+        <label class="owner-label" for="github-token">Fine-grained GitHub token</label>
+        <input class="owner-input" id="github-token" name="token" type="password" autocomplete="off" required>
+        <button class="owner-submit" type="submit">Verify owner</button>
+      </form>
+      <form id="owner-status-form" hidden>
+        <fieldset class="status-choices">
+          <legend>Public status</legend>
+          <label><input type="radio" name="status" value="Available" required><span>Available</span></label>
+          <label><input type="radio" name="status" value="In Job"><span>In Job</span></label>
+          <label><input type="radio" name="status" value="Limited"><span>Limited</span></label>
+        </fieldset>
+        <button class="owner-submit" type="submit">Save status</button>
+      </form>
+      <p class="owner-feedback" id="owner-feedback" role="status" aria-live="polite"></p>
     </dialog>
   </body>
 </html>
